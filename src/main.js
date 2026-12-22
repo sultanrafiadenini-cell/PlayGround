@@ -8,7 +8,7 @@ addEventListener('resize',()=>{W=innerWidth;H=innerHeight;DPR=Math.min(devicePix
 const rand=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const world={w:2600,h:2600};
 let keys={},mouse={x:0,y:0,down:false};
-addEventListener('keydown',e=>{keys[e.key.toLower,case?e.key.toLowerCase():e.key]=true});
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true});
 addEventListener('keyup',e=>keys[e.key.toLowerCase?e.key.toLowerCase():e.key]=false);
 addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
 addEventListener('mousedown',()=>mouse.down=true);addEventListener('mouseup',()=>mouse.down=false);

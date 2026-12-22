@@ -1,0 +1,7 @@
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  preview: {
+    allowedHosts: ['live-50967813026-1.omgithub.com'],
+  },
+})
