@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+  <title>Vice Coast — Open World</title>
+  <style>
+    *{box-sizing:border-box}html,body,#game{width:100%;height:100%;margin:0;overflow:hidden;background:#10151e;font-family:Inter,system-ui,-apple-system,sans-serif}canvas{display:block}
+    #hud{position:fixed;inset:0;pointer-events:none;color:white;text-shadow:0 2px 3px #000}
+    #brand{position:absolute;left:24px;top:18px;font-weight:900;font-style:italic;font-size:19px;letter-spacing:-1px}.pink{color:#ff68ad}.cyan{color:#52e4df}
+    #status{position:absolute;right:22px;top:18px;text-align:right}.cash{font-size:24px;font-weight:800}.stars{color:#ffc95a;font-size:18px;letter-spacing:3px}
+    #mission{position:absolute;left:24px;bottom:72px;width:310px;background:linear-gradient(90deg,rgba(8,12,20,.84),rgba(8,12,20,.1));border-left:3px solid #52e4df;padding:10px 14px;border-radius:4px}.mission-title{font-size:12px;color:#52e4df;font-weight:900;text-transform:uppercase;letter-spacing:1.5px}.mission-text{font-size:16px;font-weight:800;margin-top:4px}
+    #speed{position:absolute;right:22px;bottom:26px;font-size:38px;font-weight:900}.unit{font-size:11px;color:#bde8e7}
+    #minimap{position:absolute;right:22px;bottom:82px;width:180px;height:180px;border:3px solid rgba(255,255,255,.78);border-radius:50%;overflow:hidden;background:rgba(35,48,50,.75);box-shadow:0 4px 18px #000}.mapinner{position:absolute;inset:-100%;transform-origin:center;background:linear-gradient(90deg,transparent 49.2%,rgba(75,87,87,.9) 49.2% 50.8%,transparent 50.8%),linear-gradient(0deg,transparent 49.2%,rgba(75,87,87,.9) 49.2% 50.8%,transparent 50.8%);background-size:46px 46px}.mapinner:before{content:"";position:absolute;inset:33%;border:10px solid rgba(76,160,153,.75);border-radius:14px}.arrow{position:absolute;left:50%;top:50%;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:20px solid white;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 2px #000)}
+    #crosshair{position:absolute;left:50%;top:50%;width:5px;height:5px;border:1px solid white;border-radius:50%;transform:translate(-50%,-50%);display:none}
+    #controls{position:absolute;left:24px;top:58px;font-size:11px;color:rgba(255,255,255,.75);line-height:1.7}
+    #start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 70% 30%,rgba(18,103,116,.45),transparent 35%),linear-gradient(135deg,#111827,#18202b 70%,#301c30);color:white;z-index:5}.panel{text-align:center}.logo{font-size:72px;font-weight:950;line-height:.75;letter-spacing:-5px;font-style:italic;text-shadow:0 8px 28px #000}.logo span{display:block;color:#ff68ad;-webkit-text-stroke:2px #ffe3ef}.tag{margin:24px 0 28px;color:#78eee7;letter-spacing:7px;font-size:12px}.play{pointer-events:auto;border:0;border-radius:999px;padding:15px 38px;background:#ff68ad;color:white;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 8px 30px rgba(255,104,173,.28)}
+    #toast{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%);font-size:27px;font-weight:900;opacity:0;transition:.25s;text-align:center}
+  </style>
+</head>
+<body><div id="game"></div>
+  <div id="hud"><div id="brand"><span class="pink">VICE</span> <span class="cyan">COAST</span></div><div id="controls">WASD — gerak/jalan<br>SHIFT — sprint / turbo<br>E — masuk/keluar mobil<br>R — reset kendaraan</div><div id="status"><div class="stars" id="stars">☆☆☆☆☆</div><div class="cash">$ <span id="cash">12540</span></div></div><div id="mission"><div class="mission-title">Misi aktif</div><div class="mission-text" id="missionText">Pergi ke marker biru</div></div><div id="minimap"><div class="mapinner" id="mapinner"></div><div class="arrow"></div></div><div id="speed"><span id="speednum">0</span><span class="unit"> KM/H</span></div><div id="crosshair"></div><div id="toast"></div></div>
+  <div id="start"><div class="panel"><div class="logo"><span class="cyan">VICE</span><span>COAST</span></div><div class="tag">SUNSET DISTRICT</div><button class="play" id="play">JALANKAN GAME</button></div></div>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module" src="/main.js"></script>
+</body></html>
